@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Polite Palindrome Checker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tailwind (browser build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="flex items-center justify-center min-h-screen bg-gray-50 p-4">
+
+  <!-- ==================== CARD ==================== -->
+  <div class="w-full max-w-2xl bg-white rounded-xl shadow-lg p-6 space-y-6">
+
+    <h1 class="text-2xl font-semibold text-gray-800 text-center">
+      Polite Palindrome Checker
+    </h1>
+
+    <!-- -------- INPUT FIELD -------- -->
+    <textarea id="sentence"
+              rows="3"
+              placeholder="Type a word, phrase, or sentence…"
+              class="w-full resize-none border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-lg leading-snug"></textarea>
+
+    <!-- -------- BUTTON -------- -->
+    <button id="checkBtn"
+            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded-md transition-colors">
+      Check
+    </button>
+
+    <!-- -------- RESULT AREA -------- -->
+    <div id="result"
+         class="text-center text-lg font-medium text-gray-800 invisible">
+      <!-- Filled by JavaScript -->
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    // Grab DOM elements
+    const sentenceEl = document.getElementById('sentence');
+    const checkBtn   = document.getElementById('checkBtn');
+    const resultEl   = document.getElementById('result');
+
+    // Helper: normalise a string for palindrome testing
+    function normalise(str) {
+      // Remove all non‑alphanumeric characters and lower‑case the rest
+      return str
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '');   // strip spaces, punctuation, symbols
+    }
+
+    // Helper: polite phrasing
+    function politeResponse(isPal) {
+      if (isPal) {
+        return "✅ Yes, that’s a lovely palindrome! Thank you for sharing.";
+      } else {
+       return "❌ Not quite a palindrome, but keep trying – language is fun!";
+      }
+    }
+
+    // Main check routine
+    function checkPalindrome() {
+      const raw = sentenceEl.value.trim();
+
+      // Empty input handling
+      if (!raw) {
+        resultEl.classList.remove('invisible');
+        resultEl.textContent = "🤔 Please type something first.";
+        resultEl.classList.remove('text-green-600', 'text-red-600');
+        resultEl.classList.add('text-gray-600');
+        return;
+      }
+
+      const cleaned = normalise(raw);
+      const isPal   = cleaned === [...cleaned].reverse().join('');
+
+      // Show result with a friendly tone
+      resultEl.textContent = politeResponse(isPal);
+      resultEl.classList.remove('invisible');
+
+      // Colour‑code the answer (optional but nice)
+      resultEl.classList.remove('text-gray-600');
+      if (isPal) {
+        resultEl.classList.add('text-green-600');
+      } else {
+        resultEl.classList.add('text-red-600');
+      }
+    }
+
+    // Bind click + Enter‑key (when textarea is focused)
+    checkBtn.addEventListener('click', checkPalindrome);
+    sentenceEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();   // prevent newline
+        checkPalindrome();
+      }
+    });
+  </script>
+</body>
+</html>
