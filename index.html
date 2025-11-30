@@ -43,7 +43,7 @@
     const checkBtn   = document.getElementById('checkBtn');
     const resultEl   = document.getElementById('result');
 
-    // Helper: normalise a string for palindrome testing
+    // Normalise a string for palindrome testing
     function normalise(str) {
       // Remove all non‑alphanumeric characters and lower‑case the rest
       return str
@@ -51,7 +51,7 @@
         .replace(/[^a-z0-9]/g, '');   // strip spaces, punctuation, symbols
     }
 
-    // Helper: polite phrasing
+    // Polite phrasing
     function politeResponse(isPal) {
       if (isPal) {
         return "✅ Yes, that’s a lovely palindrome! Thank you for sharing.";
@@ -89,7 +89,7 @@
       }
     }
 
-    // Bind click + Enter‑key (when textarea is focused)
+    // Bind click + Enter‑key 
     checkBtn.addEventListener('click', checkPalindrome);
     sentenceEl.addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.shiftKey) {
